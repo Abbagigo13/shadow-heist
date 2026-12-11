@@ -403,6 +403,26 @@ function App() {
     return () => window.clearInterval(interval);
   }, [liveMode, wallet, liveMatchId, view]);
 
+  // When the rival opens the next round first, follow them instead of waiting for a click that would fail.
+  useEffect(() => {
+    if (!liveMode || !wallet || liveMatchId === null || view !== "game" || !result || matchOutcome) return;
+    let cancelled = false;
+    const interval = window.setInterval(() => {
+      void readLiveMatch(wallet, liveMatchId)
+        .then((state) => {
+          if (!cancelled && state.round > round && !state.finished) {
+            showLiveRound(state.round);
+            setToastMessage("Your rival opened the next round.");
+          }
+        })
+        .catch(() => undefined);
+    }, 4_000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(interval);
+    };
+  }, [liveMode, wallet, liveMatchId, view, result, round, matchOutcome]);
+
   useEffect(() => {
     if (view !== "game" || processing !== "idle" || result) return;
 
@@ -690,6 +710,15 @@ function App() {
     ];
   }
 
+  function showLiveRound(nextRound: number) {
+    clearRoundTimers();
+    setRound(nextRound);
+    setCountdownSeconds(ROUND_TIME_SECONDS);
+    setSelectedAction(null);
+    setProcessing("idle");
+    setResult(null);
+  }
+
   async function handleNextRound() {
     if (matchOutcome) {
       setToastMessage("The match is over. Choose rematch to open another vault.");
@@ -703,15 +732,20 @@ function App() {
           setToastMessage("Best-of-three complete. Choose rematch to open another vault.");
           return;
         }
+        // Either player can open the next round. If the rival already did, just follow them.
+        if (state.round > round) {
+          showLiveRound(state.round);
+          return;
+        }
         setConnectionBusy(true);
         setToastMessage("Opening the next encrypted round…");
-        await startNextLiveRound(wallet, liveMatchId);
-        clearRoundTimers();
-        setRound((currentRound) => currentRound + 1);
-        setCountdownSeconds(ROUND_TIME_SECONDS);
-        setSelectedAction(null);
-        setProcessing("idle");
-        setResult(null);
+        try {
+          await startNextLiveRound(wallet, liveMatchId);
+        } catch (error) {
+          const latest = await readLiveMatch(wallet, liveMatchId);
+          if (latest.round <= round) throw error;
+        }
+        showLiveRound(round + 1);
       } catch (error) {
         notifyError(error, "Could not open the next live round.", { label: "Retry round", run: () => void handleNextRound() });
       } finally {
