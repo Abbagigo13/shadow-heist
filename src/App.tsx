@@ -867,6 +867,7 @@ function App() {
         <span className="footer-dot" />
         <span>{liveMode ? "SEPOLIA BUILD 0.2" : "MOCKNET BUILD 0.1"}</span>
         <span className="footer-spacer" />
+        <span className="footer-disclaimer">This project is not audited, endorsed or operated by Zama. Use at your own risk.</span>
         <span className="footer-lock"><span className="status-dot" /> {liveMode ? "FHE READY · LIVE" : "FHE READY · SIMULATED"}</span>
       </footer>
 

@@ -1,5 +1,7 @@
 # Shadow Heist
 
+> **This project is not audited, endorsed or operated by Zama. Use at your own risk.**
+
 **Shadow Heist** is a two-player confidential strategy game built with React, Solidity, and [Zama FHEVM](https://www.zama.org/). Players secretly choose **Steal**, **Guard**, or **Scout**. Their moves are encrypted before submission, compared while encrypted, and never published. Only who won each round is revealed.
 
 > The vault is public. Your move isn’t.

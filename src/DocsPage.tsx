@@ -170,6 +170,7 @@ export function DocsPage({ onBack }: { onBack: () => void }) {
               <li>Each round&apos;s outcome, points and random event, and the running scores.</li>
             </ul>
             <h3>What you are trusting</h3>
+            <p><strong>This project is not audited, endorsed or operated by Zama. Use at your own risk.</strong></p>
             <ul className="docs-list">
               <li>The Zama Protocol to run the encrypted computation and decryption correctly.</li>
               <li>This is a hackathon build. The contract has tests but has not had an independent audit.</li>
