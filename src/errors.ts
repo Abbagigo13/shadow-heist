@@ -31,7 +31,16 @@ function errorText(error: unknown) {
   return [candidate.message, candidate.reason, candidate.code].filter(Boolean).join(" ");
 }
 
+/** Pulls the short revert reason out of an ethers error so a failure is never a mystery. */
+function revertReason(error: unknown): string {
+  if (!error || typeof error !== "object") return "";
+  const candidate = error as { reason?: unknown; shortMessage?: unknown };
+  const text = typeof candidate.reason === "string" && candidate.reason ? candidate.reason : typeof candidate.shortMessage === "string" ? candidate.shortMessage : "";
+  return text.length > 90 ? `${text.slice(0, 90)}…` : text;
+}
+
 export function friendlyError(error: unknown, fallback: string) {
+  console.error("Shadow Heist error:", error);
   if (error instanceof WalletError) return error.message;
 
   const text = errorText(error);
@@ -77,7 +86,8 @@ export function friendlyError(error: unknown, fallback: string) {
     return "Sepolia is taking too long to respond. Check the vault status and retry.";
   }
   if (normalized.includes("not mined") || normalized.includes("reverted") || normalized.includes("execution reverted")) {
-    return "The transaction failed on Sepolia. Check the wallet message and retry if the vault is still open.";
+    const reason = revertReason(error);
+    return `The transaction failed on Sepolia${reason ? ` (${reason})` : ""}. Check the wallet message and retry if the vault is still open.`;
   }
 
   return text && text.length < 180 ? text : fallback;

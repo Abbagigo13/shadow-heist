@@ -11,7 +11,7 @@ export const WALLETCONNECT_PROJECT_ID = (import.meta.env.VITE_WALLETCONNECT_PROJ
 export const shadowHeistAbi = [
   "function createMatch(uint8 mode, uint8 maxRounds, uint256 challengeId) returns (uint256 matchId)",
   "function joinMatch(uint256 matchId)",
-  "function submitAction(uint256 matchId, bytes encryptedAction, bytes inputProof)",
+  "function submitAction(uint256 matchId, bytes32 encryptedAction, bytes inputProof)",
   "function resolveRound(uint256 matchId)",
   "function startNextRound(uint256 matchId)",
   "function rematch(uint256 previousMatchId) returns (uint256 matchId)",
