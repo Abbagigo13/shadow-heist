@@ -45,11 +45,13 @@ Show the final card and "Send payout". "Winner takes the pot, a draw refunds bot
 Tips: keep it under 3:00, zoom the browser to 125%, hide your bookmarks bar and tabs, and do a dry run first.
 
 ## X thread (free accounts can post threads; only long single posts and articles need Premium)
-Post each one as a reply to the previous. Attach the video or a screenshot to post 1. Each post is under 280 characters (a link counts as 23). Add Zama's official account tag yourself after checking the handle.
+Post each one as a reply to the previous. Attach the video or a screenshot to post 1. Each post is under 280 characters (a link counts as 23). The form requires the **first post** (or your video post) to tag **@zama** and use **#ZamaDeveloperProgram**. Post 1 already does.
 
-**Post 1** (268 characters)
+**Post 1** (260 characters)
 
-1/ I built Shadow Heist for the Zama Developer Program Season 5: a two-player strategy game where your move is encrypted before it ever leaves your browser. Nobody can see it, not your rival, not the chain, not an explorer.
+1/ Shadow Heist: a two-player strategy game where your move is encrypted in your browser before it leaves. Nobody can see it, not your rival, not the chain, not an explorer.
+
+Built on @zama for #ZamaDeveloperProgram
 
 Play: https://shadow-heist-seven.vercel.app
 
