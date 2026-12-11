@@ -305,7 +305,7 @@ export function LobbyView({
                       <button key={choice} type="button" role="radio" aria-checked={stakeChoice === choice} className={`stake-chip ${stakeChoice === choice ? "is-selected" : ""}`} onClick={() => onStakeChange(choice)}>{choice === 0 ? "Free" : `${choice} cUSDT`}</button>
                     ))}
                   </div>
-                  <button type="button" className="text-button" onClick={onGetTestTokens} disabled={busy}>Get 10 test cUSDT</button>
+                  <button type="button" className="text-button" onClick={onGetTestTokens} disabled={busy}>Get 20 test cUSDT</button>
                 </>
               )}
             </div>
@@ -336,7 +336,7 @@ export function LobbyView({
                 />
                 <button className="square-button" onClick={onJoin} aria-label="Join match"><Icon name="arrow" size={18} /></button>
               </div>
-              <p>Try any code in the mocknet build. A rival will be waiting.</p>
+              <p>{liveReady ? "Enter the numeric match ID your rival shared. If the vault has a stake, you need that much test cUSDT first." : "Try any code in the demo. A rival will be waiting."}</p>
             </div>
           )}
           <div className="panel-divider"><span /> <span>HOW IT WORKS</span> <span /></div>

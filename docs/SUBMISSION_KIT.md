@@ -16,8 +16,8 @@
 
 ## Run sheet: one verified match (do this before recording)
 1. Use two wallets with Sepolia ETH (a second browser profile works for wallet two).
-2. Wallet one: connect, press "Get 10 test cUSDT", create a vault with a **1 cUSDT** stake and wallet two as the invited rival.
-3. Wallet two: connect, press "Get 10 test cUSDT", join with the match ID.
+2. Wallet one: connect, press "Get 20 test cUSDT", create a vault with a **1 cUSDT** stake and wallet two as the invited rival.
+3. Wallet two: connect, press "Get 20 test cUSDT", join with the match ID.
 4. Play three rounds, then press "Send payout".
 5. Copy from Sepolia Etherscan: the create, join, one `submitAction`, one `resolveRound`, and the payout transactions. The `submitAction` input is a ciphertext, which is the proof the move is hidden.
 

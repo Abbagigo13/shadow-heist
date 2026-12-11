@@ -72,7 +72,7 @@ export async function ensureStakeReady(wallet: WalletSession, token: Address, st
   if (balance < stake) {
     throw new WalletError(
       "rejected",
-      `You need ${formatStake(stake)} in confidential balance to play this vault. Use "Get test cUSDT" first.`,
+      `You need ${formatStake(stake)} in confidential balance to play this vault. Press "Get 20 test cUSDT" on the lobby screen first, then try again.`,
     );
   }
 }

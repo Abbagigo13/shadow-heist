@@ -637,9 +637,9 @@ function App() {
     setRecoveryAction(null);
     setConnectionBusy(true);
     try {
-      setToastMessage("Minting 10 test cUSDT. Approve each wallet prompt.");
-      await getTestTokens(wallet, stakeToken, 10);
-      setToastMessage("10 test cUSDT added to your confidential balance.");
+      setToastMessage("Minting 20 test cUSDT. Approve each wallet prompt.");
+      await getTestTokens(wallet, stakeToken, 20);
+      setToastMessage("20 test cUSDT added to your confidential balance.");
     } catch (error) {
       notifyError(error, "Could not get test cUSDT.", { label: "Retry", run: () => void handleGetTestTokens() });
     } finally {

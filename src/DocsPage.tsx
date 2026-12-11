@@ -36,7 +36,7 @@ const faqs = [
   ["What happens if my 20-second timer runs out?", "The app seals Scout for you. In a live vault that sends a transaction, so keep your wallet open."],
   ["Why did my wallet ask me to switch network?", "Shadow Heist runs on Sepolia only. The app asks your wallet to add and switch to Sepolia. Approve it, or add Sepolia manually (chain ID 11155111)."],
   ["Why does staking ask for several approvals?", "A stake moves confidential cUSDT. The first time, your wallet approves the game contract as an operator on the token (valid for 30 days), and the app reads your encrypted balance, which needs a signature. The contract only takes the stake you chose."],
-  ["I don't have any cUSDT. What do I do?", "On the lobby screen press Get 10 test cUSDT. It mints free test tokens and shields them into confidential cUSDT. They have no real value."],
+  ["I don't have any cUSDT. What do I do?", "On the lobby screen press Get 20 test cUSDT. It mints 20 free test tokens and shields them into confidential cUSDT, enough for a 10 cUSDT vault plus a rematch. They have no real value."],
   ["Can the other player see how much I staked or won?", "The stake size you pick is part of the vault and is public. Balances, transfers and payouts are encrypted, so nobody can read your balance or what you were paid."],
   ["What if one player can't afford the stake?", "The token moves nothing if a wallet is short. The contract only puts the smaller of the two stakes that actually arrived at risk, so a player who staked nothing cannot win the other player's money."],
   ["Who can send the payout?", "Anyone in the match. It can only be sent once, and it always goes to the two players."],
@@ -139,7 +139,7 @@ export function DocsPage({ onBack }: { onBack: () => void }) {
               <li>Get a little Sepolia ETH for gas in each wallet from any Sepolia faucet.</li>
               <li>Connect wallet one, then create a vault. Share the match ID with wallet two, on another browser profile or a phone.</li>
               <li>Connect wallet two and join with the match ID. Play three rounds.</li>
-              <li>For a staked game, press Get 10 test cUSDT on each wallet first and choose a stake when creating.</li>
+              <li>For a staked game, press Get 20 test cUSDT on each wallet first and choose a stake when creating.</li>
             </ol>
             <p>Each action is a real transaction. Rounds can take a few seconds to confirm and decrypt.</p>
           </Section>
