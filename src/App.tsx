@@ -534,11 +534,20 @@ function App() {
 
       setProcessing("resolving");
       if (!readyState.roundResolved) {
-        try {
-          await resolveLiveRound(activeWallet, matchId);
-        } catch (error) {
-          const latestState = await readLiveMatch(activeWallet, matchId);
-          if (!latestState.roundResolved) throw error;
+        // A phone wallet can sit a block or two behind the node this app reads from, so it may still
+        // think the rival has not moved. Wait and try again instead of failing the round.
+        for (let attempt = 0; ; attempt += 1) {
+          try {
+            await resolveLiveRound(activeWallet, matchId);
+            break;
+          } catch (error) {
+            const latestState = await readLiveMatch(activeWallet, matchId);
+            if (latestState.roundResolved) break;
+            const stillSyncing = /both actions required/i.test(String((error as { reason?: unknown; message?: unknown })?.reason ?? (error as { message?: unknown })?.message ?? ""));
+            if (!stillSyncing || attempt >= 6) throw error;
+            setToastMessage("Your wallet is still catching up with Sepolia. Retrying…");
+            await new Promise((resolve) => window.setTimeout(resolve, 3_000));
+          }
         }
       }
 
