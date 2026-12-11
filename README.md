@@ -94,7 +94,8 @@ Built for the **Zama Developer Program — Mainnet Season 5: Confidential Gaming
 ## Tests
 
 ```bash
-pnpm contracts:test
+pnpm contracts:test   # contract tests
+pnpm test:ui          # plays a full demo match in a simulated browser
 ```
 
 Runs the FHEVM mock tests: all nine move pairings, event bonuses, sealed moves, out-of-range moves, best-of-three scoring, forfeits, abandoned matches, invite-only seats and confidential stakes (win, draw, forfeit, refund, unfunded wallet and rematch).

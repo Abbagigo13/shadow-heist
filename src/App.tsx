@@ -644,7 +644,9 @@ function App() {
   }
 
   async function handleSubmitAction(actionOverride?: Action) {
-    const actionToSubmit = actionOverride ?? selectedAction;
+    // Only accept a real move. A stray click event here once sealed a move that did not exist.
+    const validOverride = actionOverride === "steal" || actionOverride === "guard" || actionOverride === "scout" ? actionOverride : undefined;
+    const actionToSubmit = validOverride ?? selectedAction;
     if (!actionToSubmit || processing !== "idle") return;
     setRecoveryAction(null);
 
@@ -852,7 +854,7 @@ function App() {
             forfeitClaimable={forfeitClaimable}
             onClaimForfeit={() => void handleClaimForfeit()}
             onSelectAction={setSelectedAction}
-            onSubmit={handleSubmitAction}
+            onSubmit={() => void handleSubmitAction()}
             onNextRound={handleNextRound}
             onRematch={handleRematch}
             onBack={handleBackToLobby}

@@ -339,3 +339,8 @@ h1 em { color: var(--acid); font-style: normal; }
   .docs-cards { grid-template-columns: 1fr; }
   .docs-table td:first-child { white-space: normal; }
 }
+
+.crash-screen { min-height: 100vh; display: grid; align-content: center; justify-items: start; gap: 16px; padding: 32px clamp(24px, 8vw, 120px); background: #0a0c0b; color: var(--ink); }
+.crash-screen h1 { margin: 0; font-size: clamp(40px, 7vw, 72px); font-weight: 500; letter-spacing: -.05em; }
+.crash-screen p { margin: 0; max-width: 520px; color: var(--muted); line-height: 1.6; }
+.crash-screen pre { max-width: 100%; overflow: auto; padding: 12px 14px; border: 1px solid var(--line-bright); color: var(--orange); font: 12px 'DM Mono', monospace; white-space: pre-wrap; }

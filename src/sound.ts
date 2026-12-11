@@ -50,7 +50,7 @@ function tone(
   oscillator.stop(start + duration + 0.02);
 }
 
-export function playSound(name: SoundName) {
+function play(name: SoundName) {
   const context = getContext();
   if (!context) return;
   const now = context.currentTime;
@@ -96,5 +96,14 @@ export function playSound(name: SoundName) {
     case "error":
       tone(context, 130, now, 0.16, 0.045, "sawtooth", 95);
       break;
+  }
+}
+
+/** Sound is decoration. A blocked or broken audio device must never take the game down with it. */
+export function playSound(name: SoundName) {
+  try {
+    play(name);
+  } catch {
+    // Ignore audio failures.
   }
 }
